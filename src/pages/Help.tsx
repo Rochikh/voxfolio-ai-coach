@@ -64,21 +64,18 @@ export default function Help() {
             <p className="mb-4 text-foreground">Après connexion, vous accédez à votre tableau de bord qui présente trois fonctionnalités principales :</p>
             <div className="space-y-3">
               <div className="flex items-start gap-3">
-                <span className="text-2xl">📱</span>
                 <div>
                   <h4 className="font-semibold text-foreground">Générer des QR Codes</h4>
                   <p className="text-muted-foreground">Créez des QR codes pour vos classes afin que vos apprenant·e·s puissent accéder facilement à la plateforme.</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <span className="text-2xl">👥</span>
                 <div>
                   <h4 className="font-semibold text-foreground">Gérer vos classes</h4>
                   <p className="text-muted-foreground">Créez, modifiez et organisez vos groupes d'apprenant·e·s.</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <span className="text-2xl">🎨</span>
                 <div>
                   <h4 className="font-semibold text-foreground">Voir les productions</h4>
                   <p className="text-muted-foreground">Consultez les portfolios créés par vos apprenant·e·s.</p>
@@ -237,7 +234,7 @@ export default function Help() {
           <div className="mt-12 pt-6 border-t border-border">
             <div className="text-center mb-6">
               <p className="text-lg font-semibold text-primary">Voxfolio</p>
-              <p className="text-muted-foreground">Transformez la voix en portfolio professionnel 🎙️✨</p>
+              <p className="text-muted-foreground">Transformez la voix en portfolio professionnel</p>
             </div>
             <div className="bg-muted/50 rounded-lg p-6 space-y-3">
               <p className="text-sm text-foreground font-medium">

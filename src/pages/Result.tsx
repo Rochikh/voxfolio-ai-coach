@@ -55,12 +55,12 @@ type LoadState =
   | { kind: "error"; message: string; classId: string | null };
 
 const formatScore = (score: number): string => {
-  if (!Number.isFinite(score)) return "—";
+  if (!Number.isFinite(score)) return "n.d.";
   return Number.isInteger(score) ? `${score}` : score.toFixed(1);
 };
 
 const formatDuration = (seconds: number): string => {
-  if (!Number.isFinite(seconds) || seconds <= 0) return "—";
+  if (!Number.isFinite(seconds) || seconds <= 0) return "n.d.";
   const mins = Math.floor(seconds / 60);
   const secs = Math.round(seconds % 60);
   if (mins === 0) return `${secs}s`;
@@ -170,8 +170,8 @@ const Result = () => {
 
   if (state.kind === "invalid") {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-background via-muted/30 to-background p-4 flex items-center justify-center">
-        <Card className="w-full max-w-md p-8 shadow-primary text-center">
+      <div className="min-h-screen bg-background p-4 flex items-center justify-center">
+        <Card className="w-full max-w-md p-8 text-center">
           <div className="w-16 h-16 mx-auto rounded-full bg-destructive/10 flex items-center justify-center mb-4">
             <AlertCircle className="w-8 h-8 text-destructive" />
           </div>
@@ -181,7 +181,7 @@ const Result = () => {
           </p>
           <Button
             onClick={() => navigate("/capture")}
-            className="bg-gradient-primary hover:opacity-90"
+            className="bg-primary hover:bg-primary/90"
           >
             Retour à la capture
           </Button>
@@ -192,7 +192,7 @@ const Result = () => {
 
   if (state.kind === "loading") {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-background via-muted/30 to-background flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <Loader2 className="w-8 h-8 text-primary animate-spin" />
       </div>
     );
@@ -203,8 +203,8 @@ const Result = () => {
       ? `/capture?class=${state.classId}`
       : "/capture";
     return (
-      <div className="min-h-screen bg-gradient-to-br from-background via-muted/30 to-background p-4 flex items-center justify-center">
-        <Card className="w-full max-w-md p-8 shadow-primary text-center">
+      <div className="min-h-screen bg-background p-4 flex items-center justify-center">
+        <Card className="w-full max-w-md p-8 text-center">
           <div className="w-16 h-16 mx-auto rounded-full bg-destructive/10 flex items-center justify-center mb-4">
             <AlertCircle className="w-8 h-8 text-destructive" />
           </div>
@@ -212,7 +212,7 @@ const Result = () => {
           <p className="text-muted-foreground mb-6">{state.message}</p>
           <Button
             onClick={() => navigate(captureHref)}
-            className="bg-gradient-primary hover:opacity-90"
+            className="bg-primary hover:bg-primary/90"
           >
             Retour à la capture
           </Button>
@@ -229,7 +229,7 @@ const Result = () => {
     feedback.transcription_corrigee?.trim() || data.transcription?.trim() || "";
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-muted/30 to-background py-12 px-4">
+    <div className="min-h-screen bg-background py-12 px-4">
       <div className="max-w-5xl mx-auto">
         {/* Header */}
         <div className="mb-8">
@@ -241,7 +241,7 @@ const Result = () => {
             <ArrowLeft className="w-4 h-4" />
             Nouvelle capture
           </Button>
-          <h1 className="text-4xl font-bold bg-gradient-primary bg-clip-text text-transparent">
+          <h1 className="text-4xl font-bold text-foreground">
             Ton portfolio augmenté
           </h1>
           <p className="text-muted-foreground mt-2">
@@ -253,7 +253,7 @@ const Result = () => {
           {/* Image + métriques */}
           <div className="space-y-4">
             {data.avatar_url && (
-              <Card className="overflow-hidden shadow-primary">
+              <Card className="overflow-hidden">
                 <img
                   src={data.avatar_url}
                   alt="Visuel généré par IA"
@@ -266,7 +266,7 @@ const Result = () => {
               <div className="flex gap-3">
                 <Button
                   onClick={handleShare}
-                  className="flex-1 gap-2 bg-gradient-primary"
+                  className="flex-1 gap-2 bg-primary"
                 >
                   <Share2 className="w-4 h-4" />
                   Partager
@@ -276,7 +276,7 @@ const Result = () => {
 
             <Card className="p-6">
               <div className="flex items-baseline justify-between mb-3">
-                <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">
+                <h2 className="font-mono text-xs font-medium text-primary">
                   Métriques
                 </h2>
                 <span className="text-sm text-muted-foreground">
@@ -385,7 +385,7 @@ const Result = () => {
             {transcription && (
               <Card className="p-6">
                 <div className="flex items-center gap-2 mb-4">
-                  <Sparkles className="w-5 h-5 text-accent" />
+                  <Sparkles className="w-5 h-5 text-primary" />
                   <h2 className="text-xl font-semibold">Transcription</h2>
                 </div>
                 <p className="text-sm text-foreground whitespace-pre-wrap leading-relaxed">
@@ -396,7 +396,7 @@ const Result = () => {
 
             <Button
               onClick={() => navigate("/capture")}
-              className="w-full bg-gradient-primary hover:opacity-90"
+              className="w-full bg-primary hover:bg-primary/90"
               size="lg"
             >
               Créer un nouveau portfolio

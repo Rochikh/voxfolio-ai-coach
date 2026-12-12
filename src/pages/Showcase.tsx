@@ -251,12 +251,12 @@ const Showcase = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-muted/30 to-background">
+    <div className="min-h-screen bg-background">
       <header className="border-b bg-card/50 backdrop-blur-sm sticky top-0 z-10">
         <div className="max-w-7xl mx-auto px-4 py-6">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold bg-gradient-primary bg-clip-text text-transparent">
+              <h1 className="text-3xl font-bold text-foreground">
                 VOXFOLIO
               </h1>
               <p className="text-sm text-muted-foreground mt-1">
@@ -278,7 +278,7 @@ const Showcase = () => {
               {!isFromQR && (
                 <Button
                   onClick={() => navigate("/capture")}
-                  className="gap-2 bg-gradient-primary hover:opacity-90 shadow-primary"
+                  className="gap-2 bg-primary hover:bg-primary/90"
                 >
                   <Plus className="w-4 h-4" />
                   Nouveau Portfolio
@@ -331,7 +331,7 @@ const Showcase = () => {
             {filtered.map((s) => (
               <Card
                 key={s.id}
-                className="overflow-hidden cursor-pointer hover:shadow-primary transition-all duration-300 hover:scale-105 group"
+                className="overflow-hidden cursor-pointer hover:shadow-md transition-shadow duration-300 group"
                 onClick={() => handleCardClick(s)}
               >
                 <div className="relative aspect-square overflow-hidden bg-muted">

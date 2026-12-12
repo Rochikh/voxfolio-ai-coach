@@ -63,13 +63,10 @@ export default {
           ring: "hsl(var(--sidebar-ring))",
         },
       },
-      backgroundImage: {
-        "gradient-primary": "var(--gradient-primary)",
-        "gradient-glow": "var(--gradient-glow)",
-      },
-      boxShadow: {
-        "primary": "var(--shadow-primary)",
-        "glow": "var(--shadow-glow)",
+      fontFamily: {
+        sans: ['"Instrument Sans"', "sans-serif"],
+        display: ['"Bricolage Grotesque"', "sans-serif"],
+        mono: ['"Spline Sans Mono"', "monospace"],
       },
       borderRadius: {
         lg: "var(--radius)",

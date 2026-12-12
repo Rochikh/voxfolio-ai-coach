@@ -160,7 +160,7 @@ const Processing = () => {
       pollHandle = null;
       if (slowHandle) clearTimeout(slowHandle);
       slowHandle = null;
-      console.error(LOG_PREFIX, "hard timeout atteint — arrêt du polling");
+      console.error(LOG_PREFIX, "hard timeout atteint, arrêt du polling");
       setUiState({
         kind: "error",
         message:
@@ -190,8 +190,8 @@ const Processing = () => {
 
   if (uiState.kind === "invalid") {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-background via-muted/30 to-background p-4 flex items-center justify-center">
-        <Card className="w-full max-w-md p-8 shadow-primary text-center">
+      <div className="min-h-screen bg-background p-4 flex items-center justify-center">
+        <Card className="w-full max-w-md p-8 text-center">
           <div className="w-16 h-16 mx-auto rounded-full bg-destructive/10 flex items-center justify-center mb-4">
             <AlertCircle className="w-8 h-8 text-destructive" />
           </div>
@@ -201,7 +201,7 @@ const Processing = () => {
           </p>
           <Button
             onClick={() => navigate("/capture")}
-            className="bg-gradient-primary hover:opacity-90"
+            className="bg-primary hover:bg-primary/90"
           >
             Retour à la capture
           </Button>
@@ -215,8 +215,8 @@ const Processing = () => {
       ? `/capture?class=${uiState.classId}`
       : "/capture";
     return (
-      <div className="min-h-screen bg-gradient-to-br from-background via-muted/30 to-background p-4 flex items-center justify-center">
-        <Card className="w-full max-w-md p-8 shadow-primary text-center">
+      <div className="min-h-screen bg-background p-4 flex items-center justify-center">
+        <Card className="w-full max-w-md p-8 text-center">
           <div className="w-16 h-16 mx-auto rounded-full bg-destructive/10 flex items-center justify-center mb-4">
             <AlertCircle className="w-8 h-8 text-destructive" />
           </div>
@@ -224,7 +224,7 @@ const Processing = () => {
           <p className="text-muted-foreground mb-6">{uiState.message}</p>
           <Button
             onClick={() => navigate(captureHref)}
-            className="bg-gradient-primary hover:opacity-90"
+            className="bg-primary hover:bg-primary/90"
           >
             Retour à la capture
           </Button>
@@ -235,8 +235,8 @@ const Processing = () => {
 
   if (uiState.kind === "done") {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-background via-muted/30 to-background p-4 flex items-center justify-center">
-        <Card className="w-full max-w-md p-8 shadow-primary text-center">
+      <div className="min-h-screen bg-background p-4 flex items-center justify-center">
+        <Card className="w-full max-w-md p-8 text-center">
           <div className="w-16 h-16 mx-auto rounded-full bg-success/10 flex items-center justify-center mb-4">
             <CheckCircle2 className="w-8 h-8 text-success" />
           </div>
@@ -249,9 +249,9 @@ const Processing = () => {
   // working | loading
   const slow = uiState.kind === "working" && uiState.slow;
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-muted/30 to-background p-4 flex items-center justify-center">
-      <Card className="w-full max-w-md p-8 shadow-primary text-center">
-        <h1 className="text-4xl font-bold bg-gradient-primary bg-clip-text text-transparent mb-8">
+    <div className="min-h-screen bg-background p-4 flex items-center justify-center">
+      <Card className="w-full max-w-md p-8 text-center">
+        <h1 className="text-4xl font-bold text-foreground mb-8">
           Voxfolio
         </h1>
 

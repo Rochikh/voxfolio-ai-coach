@@ -246,7 +246,7 @@ export default function Classes() {
     : isEditing ? 'Enregistrer' : 'Créer la classe';
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background to-muted">
+    <div className="min-h-screen bg-background">
       <TeacherNav />
 
       <main className="container mx-auto px-4 py-8">
