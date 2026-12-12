@@ -243,9 +243,9 @@ const Capture = () => {
   // --- Cas 1 : aucune info de classe exploitable → lien invalide -----------
   if (!classParam && !teacherParam) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-background via-muted/30 to-background p-4 flex items-center justify-center">
-        <Card className="w-full max-w-md p-8 shadow-primary text-center">
-          <h1 className="text-3xl font-bold bg-gradient-primary bg-clip-text text-transparent mb-6">
+      <div className="min-h-screen bg-background p-4 flex items-center justify-center">
+        <Card className="w-full max-w-md p-8 text-center">
+          <h1 className="text-3xl font-bold text-foreground mb-6">
             Voxfolio
           </h1>
           <div className="w-16 h-16 mx-auto rounded-full bg-primary/10 flex items-center justify-center mb-4">
@@ -275,9 +275,9 @@ const Capture = () => {
     // Chargement en cours
     if (classesLoading || classOptions === null) {
       return (
-        <div className="min-h-screen bg-gradient-to-br from-background via-muted/30 to-background p-4 flex items-center justify-center">
-          <Card className="w-full max-w-md p-8 shadow-primary text-center">
-            <h1 className="text-3xl font-bold bg-gradient-primary bg-clip-text text-transparent mb-6">
+        <div className="min-h-screen bg-background p-4 flex items-center justify-center">
+          <Card className="w-full max-w-md p-8 text-center">
+            <h1 className="text-3xl font-bold text-foreground mb-6">
               Voxfolio
             </h1>
             <div className="w-16 h-16 mx-auto rounded-full bg-primary/10 flex items-center justify-center mb-4">
@@ -292,9 +292,9 @@ const Capture = () => {
     // Aucune classe disponible pour ce lien
     if (classOptions.length === 0) {
       return (
-        <div className="min-h-screen bg-gradient-to-br from-background via-muted/30 to-background p-4 flex items-center justify-center">
-          <Card className="w-full max-w-md p-8 shadow-primary text-center">
-            <h1 className="text-3xl font-bold bg-gradient-primary bg-clip-text text-transparent mb-6">
+        <div className="min-h-screen bg-background p-4 flex items-center justify-center">
+          <Card className="w-full max-w-md p-8 text-center">
+            <h1 className="text-3xl font-bold text-foreground mb-6">
               Voxfolio
             </h1>
             <div className="w-16 h-16 mx-auto rounded-full bg-destructive/10 flex items-center justify-center mb-4">
@@ -316,10 +316,10 @@ const Capture = () => {
 
     // Choix de la classe
     return (
-      <div className="min-h-screen bg-gradient-to-br from-background via-muted/30 to-background p-4 flex items-center justify-center">
-        <Card className="w-full max-w-md p-8 shadow-primary">
+      <div className="min-h-screen bg-background p-4 flex items-center justify-center">
+        <Card className="w-full max-w-md p-8">
           <div className="text-center mb-8">
-            <h1 className="text-4xl font-bold bg-gradient-primary bg-clip-text text-transparent mb-2">
+            <h1 className="text-4xl font-bold text-foreground mb-2">
               Voxfolio
             </h1>
             <p className="text-muted-foreground">Choisis ta classe pour commencer</p>
@@ -346,7 +346,7 @@ const Capture = () => {
   const canSubmit = !!audioBlob && canStartRecording && !isSubmitting;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-muted/30 to-background p-4">
+    <div className="min-h-screen bg-background p-4">
       {user && (
         <div className="container max-w-2xl mx-auto pt-4 pb-2">
           <div className="flex justify-end">
@@ -364,9 +364,9 @@ const Capture = () => {
       )}
 
       <div className="flex items-center justify-center min-h-[calc(100vh-5rem)]">
-        <Card className="w-full max-w-2xl p-8 shadow-primary">
+        <Card className="w-full max-w-2xl p-8">
           <div className="text-center mb-8">
-            <h1 className="text-4xl font-bold bg-gradient-primary bg-clip-text text-transparent mb-2">
+            <h1 className="text-4xl font-bold text-foreground mb-2">
               Voxfolio
             </h1>
             <p className="text-muted-foreground">
@@ -436,7 +436,7 @@ const Capture = () => {
                     onClick={startRecording}
                     disabled={!canStartRecording}
                     size="lg"
-                    className="gap-2 bg-gradient-primary hover:opacity-90 shadow-primary"
+                    className="gap-2 bg-primary hover:bg-primary/90"
                   >
                     <Mic className="w-5 h-5" />
                     Commencer l'enregistrement
@@ -456,7 +456,7 @@ const Capture = () => {
               onClick={handleSubmit}
               disabled={!canSubmit}
               size="lg"
-              className="w-full bg-gradient-primary hover:opacity-90 shadow-primary"
+              className="w-full bg-primary hover:bg-primary/90"
             >
               {isSubmitting ? (
                 <>

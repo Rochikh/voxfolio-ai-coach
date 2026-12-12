@@ -7,97 +7,53 @@ All colors MUST be HSL.
 */
 
 @layer base {
+  /* Charte « Copie corrigée » : feuille blanche, encre bleue, un trait de stylo rouge.
+     Un seul thème, clair. */
   :root {
-    --background: 0 0% 100%;
-    --foreground: 220 15% 15%;
+    --background: 60 33% 99%;      /* paper #fdfdfb */
+    --foreground: 231 15% 9%;      /* text #14151b */
 
     --card: 0 0% 100%;
-    --card-foreground: 220 15% 15%;
+    --card-foreground: 231 15% 9%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 15% 15%;
+    --popover-foreground: 231 15% 9%;
 
-    --primary: 221 83% 53%;
+    --primary: 227 72% 40%;        /* accent #1d3db0 */
     --primary-foreground: 0 0% 100%;
-    --primary-glow: 221 100% 70%;
+    --primary-glow: 228 50% 52%;   /* accent-mid #4a62c0 */
 
-    --secondary: 262 83% 58%;
-    --secondary-foreground: 0 0% 100%;
+    --secondary: 226 63% 95%;      /* accent-light #e9edfa */
+    --secondary-foreground: 227 72% 40%;
 
-    --muted: 220 14% 96%;
-    --muted-foreground: 220 9% 46%;
+    --muted: 220 27% 96%;          /* off #f1f3f7 */
+    --muted-foreground: 224 9% 40%; /* muted #5d6270 */
 
-    --accent: 262 83% 58%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 226 63% 95%;
+    --accent-foreground: 227 72% 40%;
 
-    --success: 142 71% 45%;
+    --success: 152 60% 30%;
     --success-foreground: 0 0% 100%;
 
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 64% 50%;      /* rouge #cf2e2e */
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 221 83% 53%;
+    --rouge: 0 64% 50%;
 
-    --radius: 0.75rem;
+    --border: 221 24% 82%;         /* line2 #c6cddc */
+    --input: 222 13% 55%;          /* field #7d869b */
+    --ring: 227 72% 40%;
 
-    --gradient-primary: linear-gradient(135deg, hsl(221 83% 53%), hsl(262 83% 58%));
-    --gradient-glow: linear-gradient(135deg, hsl(221 100% 70% / 0.2), hsl(262 100% 75% / 0.2));
-    --shadow-primary: 0 10px 40px -10px hsl(221 83% 53% / 0.3);
-    --shadow-glow: 0 0 60px hsl(262 83% 58% / 0.4);
-    
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 220 15% 15%;
-    --sidebar-primary: 221 83% 53%;
+    --radius: 0.25rem;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 231 15% 9%;
+    --sidebar-primary: 227 72% 40%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 220 14% 96%;
-    --sidebar-accent-foreground: 220 15% 15%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 221 83% 53%;
-  }
-
-  .dark {
-    --background: 220 15% 8%;
-    --foreground: 0 0% 98%;
-
-    --card: 220 15% 10%;
-    --card-foreground: 0 0% 98%;
-
-    --popover: 220 15% 10%;
-    --popover-foreground: 0 0% 98%;
-
-    --primary: 221 83% 53%;
-    --primary-foreground: 0 0% 100%;
-    --primary-glow: 221 100% 70%;
-
-    --secondary: 262 83% 58%;
-    --secondary-foreground: 0 0% 100%;
-
-    --muted: 220 15% 15%;
-    --muted-foreground: 220 9% 65%;
-
-    --accent: 262 83% 58%;
-    --accent-foreground: 0 0% 100%;
-
-    --success: 142 71% 45%;
-    --success-foreground: 0 0% 100%;
-
-    --destructive: 0 62.8% 50%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 220 15% 20%;
-    --input: 220 15% 20%;
-    --ring: 221 83% 53%;
-
-    --sidebar-background: 220 15% 10%;
-    --sidebar-foreground: 0 0% 98%;
-    --sidebar-primary: 221 83% 53%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 220 15% 15%;
-    --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 220 15% 20%;
-    --sidebar-ring: 221 83% 53%;
+    --sidebar-accent: 226 63% 95%;
+    --sidebar-accent-foreground: 227 72% 40%;
+    --sidebar-border: 222 25% 90%;
+    --sidebar-ring: 227 72% 40%;
   }
 }
 
@@ -107,17 +63,25 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
-    font-feature-settings: "rlig" 1, "calt" 1;
+    @apply bg-background text-foreground font-sans antialiased;
   }
-  
-  @keyframes shimmer {
-    0% {
-      background-position: -1000px 0;
-    }
-    100% {
-      background-position: 1000px 0;
-    }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+    letter-spacing: -0.015em;
+  }
+
+  /* Trait du correcteur : mot clé en encre bleue, double soulignement rouge */
+  .trait-correcteur {
+    font-style: normal;
+    color: hsl(var(--primary));
+    padding-bottom: 0.1em;
+    background-image:
+      linear-gradient(hsl(var(--rouge)), hsl(var(--rouge))),
+      linear-gradient(hsl(var(--rouge)), hsl(var(--rouge)));
+    background-repeat: no-repeat;
+    background-size: 100% 2px, 100% 2px;
+    background-position: 0 calc(100% - 4px), 0 100%;
   }
   
   @keyframes pulse-glow {
@@ -131,26 +95,7 @@ All colors MUST be HSL.
     }
   }
   
-  @keyframes float {
-    0%, 100% {
-      transform: translateY(0px);
-    }
-    50% {
-      transform: translateY(-20px);
-    }
-  }
-  
-  .animate-shimmer {
-    animation: shimmer 2s linear infinite;
-    background: linear-gradient(to right, transparent 0%, hsl(var(--primary) / 0.1) 50%, transparent 100%);
-    background-size: 1000px 100%;
-  }
-  
   .animate-pulse-glow {
     animation: pulse-glow 3s ease-in-out infinite;
-  }
-  
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
   }
 }
